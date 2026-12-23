@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikLive Pulse — Transparent Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/overlay.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="overlay-root" id="overlayRoot">
+    <!-- Top Stats & Goals -->
+    <div class="ov-top" id="ovTop">
+      <div class="ov-stats-row" id="ovStats">
+        <div class="stat-pill live-dot" id="ovLivePill">LIVE</div>
+        <div class="stat-pill">👁️ <span class="val mono" id="ovViewers">0</span></div>
+        <div class="stat-pill">❤️ <span class="val mono" id="ovLikes">0</span></div>
+        <div class="stat-pill">💎 <span class="val mono" id="ovDiamonds">0</span></div>
+        <div class="stat-pill">➕ <span class="val mono" id="ovFollows">0</span></div>
+      </div>
+      <div class="ov-goals-row" id="ovGoals">
+        <div class="ov-goal">
+          <div class="ov-goal-top"><span id="ovGoalLikesLbl">Likes</span><span class="mono" id="ovGoalLikesTxt">0 / 5000</span></div>
+          <div class="ov-track"><div class="ov-fill" id="ovGoalLikesBar" style="width:0%"></div></div>
+        </div>
+        <div class="ov-goal">
+          <div class="ov-goal-top"><span id="ovGoalFollowsLbl">Follows</span><span class="mono" id="ovGoalFollowsTxt">0 / 50</span></div>
+          <div class="ov-track"><div class="ov-fill" id="ovGoalFollowsBar" style="width:0%; background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Stage -->
+    <div class="alert-stage" id="alertStage"></div>
+
+    <!-- Top Supporters Leaderboard -->
+    <aside class="ov-leaderboard ov-card" id="ovLeaderboard">
+      <div class="ov-section-title">🏆 <span id="ovLbTitle">Top Supporters</span></div>
+      <div class="ov-lb-list" id="ovLbList"></div>
+    </aside>
+
+    <!-- Live Comments -->
+    <div class="ov-chat" id="ovChat"></div>
+
+    <!-- Interactive Game Arena -->
+    <section class="ov-game ov-card ov-hidden" id="ovGame">
+      <!-- Battle -->
+      <div id="gameBattleBox" class="ov-hidden">
+        <div class="battle-header">
+          <span style="color:#fb7185;" id="ovRedLabel">Équipe Rouge</span>
+          <span class="battle-timer mono" id="ovBattleTimer">02:00</span>
+          <span style="color:#38bdf8;" id="ovBlueLabel">Équipe Bleue</span>
+        </div>
+        <div class="battle-bar-wrap">
+          <div class="b-side-red mono" id="ovRedBar" style="width:50%">0</div>
+          <div class="b-side-blue mono" id="ovBlueBar" style="width:50%">0</div>
+        </div>
+        <div class="game-footer-note">
+          <span id="ovBattleHint">#red / #blue</span>
+          <span id="ovBattleMvp" style="color:var(--accent-gold); font-weight:700;"></span>
+        </div>
+      </div>
+
+      <!-- Wheel -->
+      <div id="gameWheelBox" class="ov-hidden">
+        <div class="wheel-wrap">
+          <div class="ov-section-title" style="margin-bottom:0;">🎡 <span id="ovWheelTitle">Roue des Cadeaux</span></div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="320" height="320"></canvas>
+          </div>
+          <div class="wheel-result-pill" id="ovWheelResult">—</div>
+        </div>
+      </div>
+
+      <!-- Boss -->
+      <div id="gameBossBox" class="ov-hidden">
+        <div class="boss-head">
+          <div class="boss-title">
+            <span class="boss-emoji" id="ovBossEmoji">👹</span>
+            <span id="ovBossName">Titan du Live</span>
+          </div>
+          <span class="battle-timer mono" id="ovBossLevel">LVL 1</span>
+        </div>
+        <div class="boss-hp-track">
+          <div class="boss-hp-fill" id="ovBossBar" style="width:100%"></div>
+          <div class="boss-hp-label mono" id="ovBossHp">2000 / 2000</div>
+        </div>
+        <div class="game-footer-note">
+          <span id="ovBossLastHit"></span>
+          <span id="ovBossMvp" style="color:var(--accent-gold); font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/audioEngine.js"></script>
+  <script src="/js/overlay.js"></script>
+</body>
+</html>

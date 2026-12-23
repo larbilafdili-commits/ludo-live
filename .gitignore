@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment & local runtime data
+.env
+data/settings.json
+data/session.json
+public/uploads/*
+!public/uploads/.gitkeep
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
